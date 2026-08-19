@@ -1,0 +1,16 @@
+node_modules/
+.output/
+.wxt/
+coverage/
+playwright-report/
+test-results/
+web-ext-artifacts/
+*.zip
+*.pem
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Local planning, research, and scratch artifacts.
+tmp/

@@ -1,0 +1,131 @@
+.rpp-root {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  color: #1f2328;
+  font:
+    14px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.rpp-launch,
+.rpp-primary {
+  border: 1px solid #1f883d;
+  border-radius: 8px;
+  background: #1f883d;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 9px 14px;
+}
+
+.rpp-dialog {
+  width: min(720px, calc(100vw - 40px));
+  max-height: min(760px, calc(100vh - 40px));
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px #01040966;
+  padding: 20px;
+}
+
+.rpp-dialog::backdrop {
+  background: #01040980;
+}
+.rpp-dialog h2 {
+  margin: 0;
+}
+.rpp-muted {
+  color: #656d76;
+  overflow-wrap: anywhere;
+}
+.rpp-search,
+.rpp-select {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 6px 0;
+  padding: 8px;
+}
+.rpp-rules {
+  margin: 10px 0;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.rpp-rules summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.rpp-rules label {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+}
+.rpp-rules textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  resize: vertical;
+}
+.rpp-size-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.rpp-size-fields input {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 6px;
+}
+.rpp-rules button {
+  margin-top: 8px;
+}
+.rpp-inline {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+.rpp-recipe-name {
+  box-sizing: border-box;
+  width: 65%;
+  margin: 8px 8px 0 0;
+  padding: 6px;
+}
+.rpp-list {
+  height: min(430px, 50vh);
+  overflow: auto;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+.rpp-file {
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #d8dee4;
+  overflow-wrap: anywhere;
+}
+.rpp-file:last-child {
+  border-bottom: 0;
+}
+.rpp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.rpp-actions button {
+  border-radius: 6px;
+  padding: 7px 12px;
+}
+.rpp-count {
+  min-height: 20px;
+}
+.rpp-risk {
+  min-height: 20px;
+  color: #cf222e;
+  font-weight: 600;
+}

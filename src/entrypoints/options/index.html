@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RepoPickPack settings</title>
+  </head>
+  <body>
+    <main>
+      <h1>RepoPickPack settings</h1>
+      <p class="lead">
+        Anonymous access is the default. Add a personal access token only when
+        you need higher rate limits or private repository access.
+      </p>
+      <form id="settings-form">
+        <label for="token">GitHub personal access token</label>
+        <input
+          id="token"
+          name="token"
+          type="password"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p class="hint">
+          Stored in local extension storage and sent only to GitHub API and
+          content endpoints. It is never written into an archive.
+        </p>
+        <label class="check"
+          ><input id="manifest" type="checkbox" /> Include
+          <code>.repopickpack/manifest.json</code></label
+        >
+        <div class="actions">
+          <button type="submit">Save settings</button>
+          <button id="clear-token" type="button" class="secondary">
+            Clear token
+          </button>
+        </div>
+        <output id="status" aria-live="polite"></output>
+      </form>
+      <section>
+        <div class="section-heading">
+          <h2>Saved recipes</h2>
+        </div>
+        <p class="hint">
+          Recipes contain selection rules and pack preferences only. They never
+          contain a token.
+        </p>
+        <ul id="recipes" class="records"></ul>
+      </section>
+      <section>
+        <div class="section-heading">
+          <h2>Download history</h2>
+          <button id="clear-history" type="button" class="secondary">
+            Clear history
+          </button>
+        </div>
+        <p class="hint">
+          Stored locally and limited to the latest 100 entries.
+        </p>
+        <p id="history-summary" class="hint" aria-live="polite"></p>
+        <ul id="history" class="records"></ul>
+      </section>
+      <section>
+        <h2>Privacy</h2>
+        <p>
+          Repository files are fetched from GitHub and packed locally.
+          RepoPickPack contains no telemetry and does not send repository
+          content to a project-operated service.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

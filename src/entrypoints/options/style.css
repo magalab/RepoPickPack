@@ -1,0 +1,102 @@
+:root {
+  color-scheme: light dark;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+body {
+  margin: 0;
+  background: Canvas;
+  color: CanvasText;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+.lead,
+.hint {
+  color: GrayText;
+}
+form,
+section {
+  border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 24px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 12px;
+}
+input[type="password"] {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 10px;
+}
+button {
+  border: 1px solid #1f883d;
+  border-radius: 7px;
+  background: #1f883d;
+  color: white;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+button.secondary {
+  background: transparent;
+  color: CanvasText;
+  border-color: GrayText;
+}
+output {
+  display: block;
+  min-height: 24px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.section-heading h2 {
+  margin: 0;
+}
+.records {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.records li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid color-mix(in srgb, CanvasText 15%, transparent);
+  padding: 10px 0;
+}
+.records time {
+  color: GrayText;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.records .empty {
+  color: GrayText;
+}
+button.small {
+  padding: 4px 8px;
+}

@@ -1,0 +1,50 @@
+name: Release draft
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run audit
+      - run: npm run check
+      - name: Install Chromium and Firefox
+        run: npx playwright install --with-deps chromium firefox
+      - run: npm run test:e2e
+      - name: Firefox installation and public-repository smoke
+        run: npm run test:e2e:firefox
+      - run: npm run release:prepare
+      - name: Verify tag against package and packaged manifests
+        run: node scripts/verify-release.mjs "$GITHUB_REF_NAME"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: repopickpack-${{ github.ref_name }}
+          path: |
+            .output/*.zip
+            .output/checksums-sha256.txt
+            coverage/coverage-summary.json
+            playwright-report/
+            test-results/
+          if-no-files-found: error
+      - name: Create draft GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          .output/*.zip
+          .output/checksums-sha256.txt
+          --draft
+          --generate-notes
+          --title "RepoPickPack $GITHUB_REF_NAME"
